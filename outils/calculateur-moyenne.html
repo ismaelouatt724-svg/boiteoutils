@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de moyenne générale gratuit en ligne — BoiteOutils</title>
+<meta name="description" content="Calculez votre moyenne générale avec coefficients en quelques secondes. Gratuit, sans inscription, en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;--bg-card:#FFFFFF;--ink:#1A1A18;--ink-soft:#5C5A52;
+    --teal:#1B4D4A;--teal-dark:#103230;--ocre:#C97B3D;--ocre-dark:#A05F28;
+    --line:#E4DFD3;--max:880px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:600;color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{border-bottom:1px solid var(--line);padding:20px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px;}
+  .logo span{color:var(--ocre);}
+  .back{font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .back:hover{color:var(--teal);}
+
+  .tool-tag{font-size:11px;font-weight:700;letter-spacing:0.07em;color:var(--ocre-dark);font-family:'Inter',sans-serif;}
+  .page-head{padding:48px 0 32px;}
+  .page-head h1{font-size:34px;margin-top:12px;line-height:1.2;}
+  .page-head p{color:var(--ink-soft);margin-top:12px;font-size:16px;max-width:600px;}
+
+  .tool-box{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:32px;
+    margin-bottom:48px;
+  }
+  table#rows{width:100%;border-collapse:collapse;margin-bottom:18px;}
+  table#rows th{
+    text-align:left;font-size:13px;font-weight:600;color:var(--ink-soft);
+    padding:8px 8px;border-bottom:1px solid var(--line);
+  }
+  table#rows td{padding:6px 8px;}
+  table#rows input{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;
+    font-family:'Inter',sans-serif;font-size:15px;background:#fff;
+  }
+  table#rows input:focus{outline:none;border-color:var(--teal);}
+  .row-actions{display:flex;gap:6px;}
+  .icon-btn{
+    background:none;border:1px solid var(--line);border-radius:6px;
+    width:36px;height:36px;cursor:pointer;font-size:16px;color:var(--ink-soft);
+  }
+  .icon-btn:hover{border-color:var(--ocre);color:var(--ocre-dark);}
+
+  .controls{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    padding:11px 20px;border-radius:7px;border:1px solid var(--line);
+    background:#fff;cursor:pointer;color:var(--ink);
+  }
+  .btn:hover{border-color:var(--teal);}
+  .btn-primary{background:var(--teal);color:#fff;border:none;}
+  .btn-primary:hover{background:var(--teal-dark);}
+
+  .result{
+    margin-top:24px;padding:22px 24px;border-radius:10px;
+    background:#E7EFEE;display:none;
+  }
+  .result.show{display:block;}
+  .result .num{font-family:'Source Serif 4',serif;font-size:38px;font-weight:700;color:var(--teal);}
+  .result .label{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+
+  .info-section{padding:0 0 64px;}
+  .info-section h2{font-size:22px;margin-bottom:14px;}
+  .info-section p{color:var(--ink-soft);font-size:15px;margin-bottom:14px;max-width:680px;}
+  .info-section ul{margin:0 0 14px 20px;color:var(--ink-soft);font-size:15px;}
+  .info-section li{margin-bottom:6px;}
+
+  footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);text-align:center;}
+
+  @media (max-width:600px){
+    table#rows thead{display:none;}
+    table#rows td{display:block;padding:4px 0;}
+    .row-actions{margin-top:6px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Boite<span>Outils</span></div>
+    <a class="back" href="../index.html">← Tous les outils</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-head">
+    <span class="tool-tag">OUTIL 01 — ÉTUDES</span>
+    <h1>Calculateur de moyenne générale</h1>
+    <p>Ajoutez vos notes et leurs coefficients, votre moyenne se calcule automatiquement. Fonctionne pour un semestre, une année ou un examen.</p>
+  </div>
+
+  <div class="tool-box">
+    <table id="rows">
+      <thead>
+        <tr>
+          <th style="width:42%">Matière / Note</th>
+          <th style="width:25%">Note (/20)</th>
+          <th style="width:20%">Coefficient</th>
+          <th style="width:13%"></th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody"></tbody>
+    </table>
+
+    <div class="controls">
+      <button class="btn" onclick="addRow()">+ Ajouter une ligne</button>
+      <button class="btn btn-primary" onclick="calculate()">Calculer ma moyenne</button>
+    </div>
+
+    <div class="result" id="result">
+      <div class="num" id="resultNum">0.00 / 20</div>
+      <div class="label" id="resultLabel"></div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Comment ça marche</h2>
+    <p>Indiquez pour chaque matière ou évaluation la note obtenue sur 20 et son coefficient (par exemple 2 pour une matière importante, 1 pour une matière secondaire). L'outil calcule automatiquement la moyenne pondérée, c'est-à-dire la moyenne qui tient compte du poids réel de chaque note dans votre résultat final.</p>
+    <h2>Pourquoi le coefficient change le résultat</h2>
+    <p>Une note de 8/20 avec un coefficient 3 pèse plus lourd dans votre moyenne qu'une note de 15/20 avec un coefficient 1. C'est pour cela que deux étudiants avec les mêmes notes mais des coefficients différents peuvent obtenir des moyennes générales très différentes.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">BoiteOutils — outils gratuits en français · 2026</div>
+</footer>
+
+<script>
+function rowTemplate(){
+  return `<tr>
+    <td><input type="text" placeholder="Ex: Mathématiques" class="subject"></td>
+    <td><input type="number" placeholder="Ex: 14" min="0" max="20" step="0.01" class="grade"></td>
+    <td><input type="number" placeholder="Ex: 2" min="0" step="0.5" value="1" class="coef"></td>
+    <td class="row-actions"><button class="icon-btn" onclick="removeRow(this)" title="Supprimer">✕</button></td>
+  </tr>`;
+}
+function addRow(){
+  document.getElementById('rowsBody').insertAdjacentHTML('beforeend', rowTemplate());
+}
+function removeRow(btn){
+  const tbody = document.getElementById('rowsBody');
+  if(tbody.rows.length > 1){
+    btn.closest('tr').remove();
+  }
+}
+function calculate(){
+  const rows = document.querySelectorAll('#rowsBody tr');
+  let totalPoints = 0, totalCoef = 0, valid = 0;
+  rows.forEach(row=>{
+    const grade = parseFloat(row.querySelector('.grade').value);
+    const coef = parseFloat(row.querySelector('.coef').value);
+    if(!isNaN(grade) && !isNaN(coef) && coef > 0){
+      totalPoints += grade * coef;
+      totalCoef += coef;
+      valid++;
+    }
+  });
+  const resultBox = document.getElementById('result');
+  const resultNum = document.getElementById('resultNum');
+  const resultLabel = document.getElementById('resultLabel');
+  if(valid === 0 || totalCoef === 0){
+    resultBox.classList.add('show');
+    resultNum.textContent = '—';
+    resultLabel.textContent = 'Ajoutez au moins une note valide pour calculer la moyenne.';
+    return;
+  }
+  const avg = totalPoints / totalCoef;
+  resultBox.classList.add('show');
+  resultNum.textContent = avg.toFixed(2) + ' / 20';
+  let mention = '';
+  if(avg >= 16) mention = 'Très bien';
+  else if(avg >= 14) mention = 'Bien';
+  else if(avg >= 12) mention = 'Assez bien';
+  else if(avg >= 10) mention = 'Passable';
+  else mention = 'Insuffisant';
+  resultLabel.textContent = `Moyenne pondérée sur ${valid} note${valid>1?'s':''} — Mention : ${mention}`;
+}
+// Initialiser avec 3 lignes
+for(let i=0;i<3;i++) addRow();
+</script>
+
+</body>
+</html>

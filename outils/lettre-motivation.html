@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de lettre de motivation gratuit — BoiteOutils</title>
+<meta name="description" content="Générez une lettre de motivation structurée en quelques minutes. Gratuit, sans inscription, en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;--bg-card:#FFFFFF;--ink:#1A1A18;--ink-soft:#5C5A52;
+    --teal:#1B4D4A;--teal-dark:#103230;--ocre:#C97B3D;--ocre-dark:#A05F28;
+    --line:#E4DFD3;--max:980px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:600;color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{border-bottom:1px solid var(--line);padding:20px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px;}
+  .logo span{color:var(--ocre);}
+  .back{font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .back:hover{color:var(--teal);}
+
+  .tool-tag{font-size:11px;font-weight:700;letter-spacing:0.07em;color:var(--ocre-dark);font-family:'Inter',sans-serif;}
+  .page-head{padding:48px 0 32px;}
+  .page-head h1{font-size:34px;margin-top:12px;line-height:1.2;}
+  .page-head p{color:var(--ink-soft);margin-top:12px;font-size:16px;max-width:640px;}
+
+  .columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;}
+  .tool-box{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:28px;}
+  .tool-box h3{font-size:16px;margin-bottom:18px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;
+    font-family:'Inter',sans-serif;font-size:14px;background:#fff;color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--teal);}
+  .field textarea{resize:vertical;min-height:70px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .btn{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);width:100%;}
+  .btn-primary{background:var(--teal);color:#fff;border:none;}
+  .btn-primary:hover{background:var(--teal-dark);}
+
+  .output-box{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:28px;}
+  .output-box h3{font-size:16px;margin-bottom:14px;}
+  #letterOutput{
+    white-space:pre-wrap;font-family:'Source Serif 4',serif;font-size:14.5px;line-height:1.75;
+    color:var(--ink);min-height:340px;
+  }
+  .copy-btn{margin-top:16px;}
+
+  .info-section{padding:0 0 64px;}
+  .info-section h2{font-size:22px;margin-bottom:14px;}
+  .info-section p{color:var(--ink-soft);font-size:15px;margin-bottom:14px;max-width:680px;}
+
+  footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);text-align:center;}
+
+  @media (max-width:780px){
+    .columns{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Boite<span>Outils</span></div>
+    <a class="back" href="../index.html">← Tous les outils</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-head">
+    <span class="tool-tag">OUTIL 02 — EMPLOI</span>
+    <h1>Générateur de lettre de motivation</h1>
+    <p>Remplissez le formulaire à gauche, votre lettre se construit automatiquement à droite. Vous pourrez ensuite la copier et l'ajuster à votre façon.</p>
+  </div>
+
+  <div class="columns">
+    <div class="tool-box">
+      <h3>Vos informations</h3>
+
+      <div class="field">
+        <label>Votre nom complet</label>
+        <input type="text" id="nom" placeholder="Ex: Aminata Traoré" oninput="generate()">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Poste visé</label>
+          <input type="text" id="poste" placeholder="Ex: Assistant commercial" oninput="generate()">
+        </div>
+        <div class="field">
+          <label>Type de candidature</label>
+          <select id="type" onchange="generate()">
+            <option value="emploi">Emploi</option>
+            <option value="stage">Stage</option>
+            <option value="alternance">Alternance / apprentissage</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nom de l'entreprise</label>
+        <input type="text" id="entreprise" placeholder="Ex: Société Faso Distribution" oninput="generate()">
+      </div>
+
+      <div class="field">
+        <label>Une formation ou expérience clé</label>
+        <input type="text" id="formation" placeholder="Ex: Licence en gestion commerciale" oninput="generate()">
+      </div>
+
+      <div class="field">
+        <label>2-3 compétences ou qualités fortes</label>
+        <input type="text" id="competences" placeholder="Ex: sens du contact, rigueur, esprit d'équipe" oninput="generate()">
+      </div>
+
+      <div class="field">
+        <label>Pourquoi cette entreprise vous intéresse (optionnel)</label>
+        <textarea id="motivation" placeholder="Ex: son développement à l'international, ses valeurs..." oninput="generate()"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Ville</label>
+        <input type="text" id="ville" placeholder="Ex: Bobo-Dioulasso" oninput="generate()">
+      </div>
+    </div>
+
+    <div class="output-box">
+      <h3>Votre lettre</h3>
+      <div id="letterOutput">Remplissez le formulaire pour voir votre lettre apparaître ici.</div>
+      <button class="btn btn-primary copy-btn" onclick="copyLetter()">Copier la lettre</button>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Comment bien utiliser cette lettre</h2>
+    <p>Ce générateur crée une structure solide et professionnelle, mais une lettre de motivation efficace doit toujours être personnalisée. Une fois le texte généré, relisez-le et ajoutez un détail concret sur l'entreprise ou une anecdote précise de votre parcours : c'est souvent ce qui retient l'attention d'un recruteur.</p>
+    <h2>La structure utilisée</h2>
+    <p>La lettre suit la structure classique attendue par les recruteurs francophones : une formule d'introduction, un paragraphe sur votre profil et vos compétences, un paragraphe sur votre motivation pour l'entreprise précise, puis une formule de politesse pour conclure.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">BoiteOutils — outils gratuits en français · 2026</div>
+</footer>
+
+<script>
+function generate(){
+  const nom = document.getElementById('nom').value.trim();
+  const poste = document.getElementById('poste').value.trim();
+  const type = document.getElementById('type').value;
+  const entreprise = document.getElementById('entreprise').value.trim();
+  const formation = document.getElementById('formation').value.trim();
+  const competences = document.getElementById('competences').value.trim();
+  const motivation = document.getElementById('motivation').value.trim();
+  const ville = document.getElementById('ville').value.trim();
+
+  const out = document.getElementById('letterOutput');
+
+  if(!nom && !poste && !entreprise){
+    out.textContent = 'Remplissez le formulaire pour voir votre lettre apparaître ici.';
+    return;
+  }
+
+  const typeLabel = type === 'stage' ? 'un stage' : (type === 'alternance' ? 'un contrat en alternance' : 'le poste');
+  const dateStr = new Date().toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+
+  let letter = '';
+  letter += `${ville ? ville + ', ' : ''}le ${dateStr}\n\n`;
+  letter += `Objet : Candidature pour ${typeLabel}${poste ? ' de ' + poste : ''}${entreprise ? ' au sein de ' + entreprise : ''}\n\n`;
+  letter += `Madame, Monsieur,\n\n`;
+
+  letter += `Actuellement à la recherche d'${type === 'emploi' ? 'une opportunité professionnelle' : (type === 'stage' ? 'un stage' : 'un contrat en alternance')}${poste ? ' en tant que ' + poste : ''}, `;
+  letter += `je me permets de vous adresser ma candidature${entreprise ? ' au sein de ' + entreprise : ''}.\n\n`;
+
+  letter += `Titulaire d'${formation ? formation : 'une formation adaptée à ce poste'}, j'ai développé des compétences solides que je souhaite aujourd'hui mettre au service de votre structure. `;
+  letter += `${competences ? 'Je peux notamment m\'appuyer sur mon ' + competences + ', des qualités essentielles pour réussir dans ce type de poste.' : 'Je suis reconnu(e) pour mon sérieux, ma capacité d\'adaptation et mon sens des responsabilités.'}\n\n`;
+
+  letter += `${motivation ? motivation + ' ' : ''}`;
+  letter += `${entreprise ? 'Rejoindre ' + entreprise : 'Rejoindre votre entreprise'} représente pour moi une réelle opportunité de mettre mes compétences en pratique tout en continuant à apprendre et à progresser. `;
+  letter += `Je suis convaincu(e) que mon profil correspond aux attentes de ce poste et je suis prêt(e) à m'investir pleinement dans les missions qui me seront confiées.\n\n`;
+
+  letter += `Je reste à votre disposition pour un entretien au cours duquel je pourrai vous présenter ma motivation plus en détail. `;
+  letter += `Je vous remercie de l'attention que vous porterez à ma candidature et vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\n`;
+
+  letter += `${nom ? nom : ''}`;
+
+  out.textContent = letter;
+}
+
+function copyLetter(){
+  const text = document.getElementById('letterOutput').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.querySelector('.copy-btn');
+    const original = btn.textContent;
+    btn.textContent = 'Copié !';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>

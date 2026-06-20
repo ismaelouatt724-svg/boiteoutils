@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertisseur de devises FCFA, Euro, Dollar gratuit — BoiteOutils</title>
+<meta name="description" content="Convertissez rapidement entre FCFA, Euro, Dollar et autres devises courantes. Gratuit, sans inscription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;--bg-card:#FFFFFF;--ink:#1A1A18;--ink-soft:#5C5A52;
+    --teal:#1B4D4A;--teal-dark:#103230;--ocre:#C97B3D;--ocre-dark:#A05F28;
+    --line:#E4DFD3;--max:780px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:600;color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{border-bottom:1px solid var(--line);padding:20px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px;}
+  .logo span{color:var(--ocre);}
+  .back{font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .back:hover{color:var(--teal);}
+
+  .tool-tag{font-size:11px;font-weight:700;letter-spacing:0.07em;color:var(--ocre-dark);font-family:'Inter',sans-serif;}
+  .page-head{padding:48px 0 32px;}
+  .page-head h1{font-size:34px;margin-top:12px;line-height:1.2;}
+  .page-head p{color:var(--ink-soft);margin-top:12px;font-size:16px;}
+
+  .tool-box{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:32px;margin-bottom:24px;}
+
+  .convert-row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+  .field input, .field select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:7px;
+    font-family:'Inter',sans-serif;font-size:16px;background:#fff;color:var(--ink);
+  }
+  .field input:focus, .field select:focus{outline:none;border-color:var(--teal);}
+
+  .swap-btn{
+    display:flex;justify-content:center;margin:14px 0;
+  }
+  .swap-btn button{
+    background:#E7EFEE;border:none;width:40px;height:40px;border-radius:50%;
+    cursor:pointer;font-size:16px;color:var(--teal);
+  }
+  .swap-btn button:hover{background:var(--teal);color:#fff;}
+
+  .result{
+    margin-top:20px;padding:22px 24px;border-radius:10px;background:#E7EFEE;
+  }
+  .result .num{font-family:'Source Serif 4',serif;font-size:30px;font-weight:700;color:var(--teal);}
+  .result .label{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+
+  .rates-note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;}
+
+  .info-section{padding:8px 0 64px;}
+  .info-section h2{font-size:22px;margin-bottom:14px;}
+  .info-section p{color:var(--ink-soft);font-size:15px;margin-bottom:14px;}
+
+  footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);text-align:center;}
+
+  @media (max-width:600px){
+    .convert-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Boite<span>Outils</span></div>
+    <a class="back" href="../index.html">← Tous les outils</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-head">
+    <span class="tool-tag">OUTIL 03 — FINANCE</span>
+    <h1>Convertisseur de devises</h1>
+    <p>Convertissez entre FCFA, Euro, Dollar et autres devises courantes en Afrique francophone.</p>
+  </div>
+
+  <div class="tool-box">
+    <div class="convert-row">
+      <div class="field">
+        <label>Montant</label>
+        <input type="number" id="amount" value="1000" oninput="convert()">
+      </div>
+      <div class="field">
+        <label>Devise</label>
+        <select id="fromCurrency" onchange="convert()">
+          <option value="XOF">FCFA (XOF)</option>
+          <option value="EUR">Euro (EUR)</option>
+          <option value="USD">Dollar US (USD)</option>
+          <option value="GBP">Livre (GBP)</option>
+          <option value="CAD">Dollar canadien (CAD)</option>
+          <option value="MAD">Dirham (MAD)</option>
+          <option value="NGN">Naira (NGN)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="swap-btn">
+      <button onclick="swapCurrencies()" title="Inverser">⇄</button>
+    </div>
+
+    <div class="convert-row">
+      <div class="field">
+        <label>Résultat</label>
+        <input type="text" id="resultAmount" readonly style="font-weight:600;">
+      </div>
+      <div class="field">
+        <label>Devise</label>
+        <select id="toCurrency" onchange="convert()">
+          <option value="EUR">Euro (EUR)</option>
+          <option value="XOF">FCFA (XOF)</option>
+          <option value="USD">Dollar US (USD)</option>
+          <option value="GBP">Livre (GBP)</option>
+          <option value="CAD">Dollar canadien (CAD)</option>
+          <option value="MAD">Dirham (MAD)</option>
+          <option value="NGN">Naira (NGN)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="num" id="resultLine">1 000 FCFA = 1,52 €</div>
+      <div class="label">Taux de change indicatif</div>
+    </div>
+
+    <p class="rates-note">Taux fixes indicatifs à titre informatif, basés sur des taux moyens. Pour une opération financière réelle, vérifiez le taux du jour auprès de votre banque ou service de transfert.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>À propos des taux utilisés</h2>
+    <p>Le FCFA (franc CFA) est arrimé à l'euro à un taux fixe officiel, ce qui rend cette conversion stable dans le temps. Les autres devises (dollar, livre, naira, dirham...) fluctuent quotidiennement sur les marchés des changes — les taux affichés ici sont des valeurs moyennes approximatives et non des taux en temps réel.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">BoiteOutils — outils gratuits en français · 2026</div>
+</footer>
+
+<script>
+// Taux indicatifs vers EUR (base de référence), à titre informatif
+const ratesToEUR = {
+  XOF: 1/655.96,
+  EUR: 1,
+  USD: 0.92,
+  GBP: 1.17,
+  CAD: 0.68,
+  MAD: 0.092,
+  NGN: 0.00057
+};
+
+function convert(){
+  const amount = parseFloat(document.getElementById('amount').value);
+  const from = document.getElementById('fromCurrency').value;
+  const to = document.getElementById('toCurrency').value;
+  const resultInput = document.getElementById('resultAmount');
+  const resultLine = document.getElementById('resultLine');
+
+  if(isNaN(amount)){
+    resultInput.value = '';
+    return;
+  }
+
+  const inEUR = amount * ratesToEUR[from];
+  const result = inEUR / ratesToEUR[to];
+
+  const formatted = result.toLocaleString('fr-FR', {maximumFractionDigits: 2});
+  resultInput.value = formatted;
+
+  const amountFormatted = amount.toLocaleString('fr-FR');
+  resultLine.textContent = `${amountFormatted} ${currencyLabel(from)} = ${formatted} ${currencyLabel(to)}`;
+}
+
+function currencyLabel(code){
+  const labels = {XOF:'FCFA', EUR:'€', USD:'$', GBP:'£', CAD:'$ CAD', MAD:'DH', NGN:'₦'};
+  return labels[code] || code;
+}
+
+function swapCurrencies(){
+  const fromSel = document.getElementById('fromCurrency');
+  const toSel = document.getElementById('toCurrency');
+  const tmp = fromSel.value;
+  fromSel.value = toSel.value;
+  toSel.value = tmp;
+  convert();
+}
+
+convert();
+</script>
+
+</body>
+</html>
